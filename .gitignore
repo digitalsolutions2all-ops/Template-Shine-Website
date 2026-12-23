@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+environment/.env
+
+# Production
+/dist
+/.cache
+
+# Misc
+.DS_Store
+Thumbs.db

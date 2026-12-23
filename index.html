@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Shine - Cooking Ebooks</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Template Shine</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ebooks">Ebooks</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Masterful <span class="highlight">Cooking</span> Ebooks</h1>
+          <p class="subtitle">Discover artisanal recipes and culinary wisdom from Template Shine — where every page is a journey into flavor, tradition, and the joy of cooking from scratch.</p>
+          <div class="cta-buttons">
+            <a href="#ebooks" class="btn btn-primary">Explore Ebooks</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="ebook-showcase" id="ebookShowcase">
+            <div class="ebook-card" data-ebook="two-forks">
+              <div class="ebook-cover" style="background: linear-gradient(135deg, #8B5A2B 0%, #6B4218 100%);">
+                <div class="cover-inner">
+                  <svg viewBox="0 0 200 280" class="candle-icon">
+                    <path d="M100 20 L100 0 M100 280 L100 300 M140 100 L160 100 M100 300 L150 320 M100 300 L50 320 M50 0 L150 0" stroke="#D4A853" stroke-width="2" fill="none"/>
+                    <circle cx="100" cy="320" r="8" fill="#D4A853"/>
+                  </svg>
+                  <div class="title">Two Forks and a Candle</div>
+                  <div class="subtitle">Hearth & Cozy Recipes</div>
+                </div>
+              </div>
+            </div>
+            <div class="ebook-card" data-ebook="sprig-spoon">
+              <div class="ebook-cover" style="background: linear-gradient(135deg, #8A9A5B 0%, #6A7A42 100%);">
+                <div class="cover-inner">
+                  <svg viewBox="0 0 200 280" class="leaf-icon">
+                    <path d="M100 0 L100 30 Q120 50 130 70 L140 90 Q150 110 150 130 Q150 150 130 170 L120 190 Q100 210 80 190 Q60 190 50 170 Q40 150 40 130 L40 90 Q50 70 60 50 L70 30 Q80 0 100 0 Z" fill="#A8C87A"/>
+                    <ellipse cx="100" cy="140" rx="30" ry="15" fill="#7A9A5A"/>
+                  </svg>
+                  <div class="title">Sprig &amp; Spoon Vegetarian</div>
+                  <div class="subtitle">Fresh Plant-Based Recipes</div>
+                </div>
+              </div>
+            </div>
+            <div class="ebook-card" data-ebook="little-bites">
+              <div class="ebook-cover" style="background: linear-gradient(135deg, #D46B4B 0%, #B45238 100%);">
+                <div class="cover-inner">
+                  <svg viewBox="0 0 200 280" class="bite-icon">
+                    <circle cx="100" cy="80" r="20" fill="#F5A623"/>
+                    <circle cx="70" cy="120" r="12" fill="#F5A623"/>
+                    <circle cx="130" cy="120" r="12" fill="#F5A623"/>
+                    <path d="M100 150 L100 260 M100 260 L150 220 L150 220 L50 220 Z" fill="#F5A623"/>
+                    <path d="M100 260 L100 300" stroke="#F5A623" stroke-width="2"/>
+                  </svg>
+                  <div class="title">Little Bites Tiny Tales</div>
+                  <div class="subtitle">Bite-Sized Stories & Recipes</div>
+                </div>
+              </div>
+            </div>
+            <div class="ebook-card" data-ebook="sweet-christmas">
+              <div class="ebook-cover" style="background: linear-gradient(135deg, #FF6B6B 0%, #EE5A24 100%);">
+                <div class="cover-inner">
+                  <svg viewBox="0 0 200 280" class="snowflake-icon">
+                    <path d="M100 20 L100 0 M100 300 L100 320 M100 20 L80 40 L60 60 L40 80 L20 100 M100 320 L120 300 L140 280 L160 260 M100 0 L120 20 L140 40 L160 60" stroke="white" stroke-width="1.5" fill="none"/>
+                    <circle cx="100" cy="160" r="25" fill="rgba(255,255,255,0.1)"/>
+                  </svg>
+                  <div class="title">Sweet Christmas</div>
+                  <div class="subtitle">Holiday Baking & Treats</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About Template Shine</h2>
+        <p>Where culinary dreams meet printed pages</p>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <p>Template Shine is a curated collection of cooking ebooks born from years of experimentation in home kitchens, family traditions, and a passion for sharing the alchemy of transforming simple ingredients into unforgettable meals. Each ebook is a carefully crafted journey — from the rustic warmth of hearth cooking to the vibrant freshness of plant-based dishes, from intimate bite-sized tales to festive holiday baking.</p>
+          <p>Our mission is to empower home cooks with knowledge, inspiration, and recipes that feel both timeless and new. Whether you're seeking the comforting glow of candlelit dinners or the festive sparkle of holiday cookies, Template Shine brings the art of cooking to your fingertips.</p>
+          <div class "stats">
+            <div class="stat">
+              <div class="stat-number">4</div>
+              <div class="stat-label">Ebooks Available</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">1000+</div>
+              <div class="stat-label">Happy Cooks</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Recipes</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div class="stat-visual">
+            <div class="stat-circle" style="background: linear-gradient(135deg, #8B5A2B 0%, #6B4218 100%);">
+              <div class="stat-number" data-target="4">0</div>
+            </div>
+            <div class="stat-label">Ebooks</div>
+          </div>
+            <div class="stat-circle" style="background: linear-gradient(135deg, #8A9A5B 0%, #6A7A42 100%);">
+              <div class="stat-number" data-target="1000">0</div>
+            </div>
+            <div class="stat-label">Cooks</div>
+          </div>
+            <div class="stat-circle" style="background: linear-gradient(135deg, #D46B4B 0%, #B45238 100%);">
+              <div class="stat-number" data-target="50">0</div>
+            </div>
+            <div class="stat-label">Recipes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts Section -->
+  <section class="facts" id="facts">
+    <div class="container">
+      <div class="section-header">
+        <h2>Culinary Facts</h2>
+        <p>Interesting tidbits about the art of cooking</p>
+      </div>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-icon">🔥</div>
+          <div class="fact-content">
+            <h3>Slow Food Movement</h3>
+            <p>Traditional cooking methods can take 3-4x longer than modern techniques, but the depth of flavor is unmatched.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🌿</div>
+          <div class="fact-content">
+            <h3>Herb Harmony</h3>
+            <p>Fresh herbs added at the end of cooking preserve 60% more flavor compounds than adding at the start.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">📖</div>
+          <div class="fact-content">
+            <h3>Recipe Heritage</h3>
+            <p>Many recipes in Template Shine ebooks preserve family traditions dating back over 100 years.</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🎄</div>
+          <div class="fact-content">
+            <h3>Seasonal Baking</h3>
+            <p>Christmas baking traditions vary by region, but cookie exchanges date back to 16th century Europe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ebooks Showcase -->
+  <section class="ebooks" id="ebooks">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Ebooks</h2>
+        <p>Curated collections for every kitchen</p>
+      </div>
+      <div class="ebook-grid">
+        <div class="ebook-item" data-ebook="two-forks">
+          <div class="ebook-preview">
+            <div class="ebook-cover-inner" style="background: linear-gradient(135deg, #8B5A2B 0%, #6B4218 100%);">
+              <div class="cover-badge">New</div>
+              <svg viewBox="0 0 200 280" class="candle-icon small">
+                <path d="M100 20 L100 0 M100 280 L100 300 M140 100 L160 100 M100 300 L150 320 M100 300 L50 320 M50 0 L150 0" stroke="#D4A853" stroke-width="2" fill="none"/>
+                <circle cx="100" cy="320" r="8" fill="#D4A853"/>
+              </svg>
+              <div class="book-title">Two Forks and a Candle</div>
+              <div class="book-subtitle">Hearth &amp; Cozy Recipes</div>
+            </div>
+          </div>
+          <div class="ebook-actions">
+            <button class="preview-btn">Preview</button>
+            <span class="price">$19.99</span>
+          </div>
+        </div>
+        <div class="ebook-item" data-ebook="sprig-spoon">
+          <div class="ebook-preview">
+            <div class="ebook-cover-inner" style="background: linear-gradient(135deg, #8A9A5B 0%, #6A7A42 100%);">
+              <div class="cover-badge">Best Seller</div>
+              <svg viewBox="0 0 200 280" class="leaf-icon small">
+                <path d="M100 0 L100 30 Q120 50 130 70 L140 90 Q150 110 150 130 Q150 150 130 170 L120 190 Q100 210 80 190 Q60 190 50 170 Q40 150 40 130 L40 90 Q50 70 60 50 L70 30 Q80 0 100 0 Z" fill="#A8C87A"/>
+                <ellipse cx="100" cy="140" rx="30" ry="15" fill="#7A9A5A"/>
+              </svg>
+              <div class="book-title">Sprig &amp; Spoon Vegetarian</div>
+              <div class="book-subtitle">Fresh Plant-Based Recipes</div>
+            </div>
+          </div>
+          <div class="ebook-actions">
+            <button class="preview-btn">Preview</button>
+            <span class="price">$17.99</span>
+          </div>
+        </div>
+        <div class="ebook-item" data-ebook="little-bites">
+          <div class="ebook-preview">
+            <div class="ebook-cover-inner" style="background: linear-gradient(135deg, #D46B4B 0%, #B45238 100%);">
+              <div class="cover-badge">Trending</div>
+              <svg viewBox="0 0 200 280" class="bite-icon small">
+                <circle cx="100" cy="80" r="20" fill="#F5A623"/>
+                <circle cx="70" cy="120" r="12" fill="#F5A623"/>
+                <circle cx="130" cy="120" r="12" fill="#F5A623"/>
+                <path d="M100 150 L100 260 M100 260 L150 220 L150 220 L50 220 Z" fill="#F5A623"/>
+                <path d="M100 260 L100 300" stroke="#F5A623" stroke-width="2"/>
+              </svg>
+              <div class="book-title">Little Bites Tiny Tales</div>
+              <div class="book-subtitle">Bite-Sized Stories &amp; Recipes</div>
+            </div>
+          </div>
+          <div class="ebook-actions">
+            <button class="preview-btn">Preview</button>
+            <span class="price">$14.99</span>
+          </div>
+        </div>
+        <div class="ebook-item" data-ebook="sweet-christmas">
+          <div class="ebook-preview">
+            <div class="ebook-cover-inner" style="background: linear-gradient(135deg, #FF6B6B 0%, #EE5A24 100%);">
+              <div class="cover-badge">Seasonal</div>
+              <svg viewBox="0 0 200 280" class="snowflake-icon small">
+                <path d="M100 20 L100 0 M100 300 L100 320 M100 20 L80 40 L60 60 L40 80 L20 100 M100 320 L120 300 L140 280 L160 260 M100 0 L120 20 L140 40 L160 60" stroke="white" stroke-width="1.5" fill="none"/>
+                <circle cx="100" cy="160" r="25" fill="rgba(255,255,255,0.1)"/>
+              </svg>
+              <div class="book-title">Sweet Christmas</div>
+              <div class="book-subtitle">Holiday Baking &amp; Treats</div>
+            </div>
+          </div>
+          <div class="ebook-actions">
+            <button class="preview-btn">Preview</button>
+            <span class="price">$22.99</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions about Template Shine ebooks</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">What format are the ebooks in?</div>
+          <div class="faq-answer">All Template Shine ebooks are PDF format, readable on any device — desktop, tablet, or smartphone. You can download them instantly after purchase.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I print the ebooks?</div>
+          <div class="faq-answer">Yes! All ebooks are printer-friendly. You can print them at home or at a professional printer for a beautiful physical copy.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do you offer refunds?</div>
+          <div class="faq-answer">Yes, we offer a 30-day money-back guarantee if you're not satisfied with your purchase. Just contact us within 30 days.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Are the recipes suitable for beginners?</div>
+          <div class="faq-answer">Absolutely! Our recipes range from beginner-friendly to advanced. Each includes clear step-by-step instructions and helpful tips.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">How do I access my after purchase?</div>
+          <div class="faq-answer">After purchase, you'll receive an email with a download link. You can also access your library anytime from your Template Shine account.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I gift an ebook to someone?</div>
+          <div class="faq-answer">Yes! You can purchase an ebook as a gift and forward the download link, or buy a gift card from our store.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get in Touch</h2>
+        <p>We'd love to hear from you</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:contact@templateshine.com">contact@templateshine.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/1234567890" target="_blank">Message us on WhatsApp</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📌</div>
+            <div>
+              <h4>Pinterest</h4>
+              <a href="https://pin.it/template-shine" target="_blank">Follow us on Pinterest</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form contact-form>
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">Template Shine</a>
+          <p>Curated cooking ebooks for the modern home chef. Since 2024.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#ebooks">Ebooks</a>
+          <a href="#faq">FAQ</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://instagram.com/templateshine" target="_blank">Instagram</a>
+          <a href="https://pinterest.com/templateshine" target="_blank">Pinterest</a>
+          <a href="https://facebook.com/templateshine" target="_blank">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 Template Shine. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Cooks Say</h2>
+        <p>Reviews from our community</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The recipes are so well-written and the photography is stunning. Two Forks and a Candle feels like having a wise grandmother in the kitchen."</p>
+          <div class="testimonial-author">
+            <div class="author-name">Sarah M.</div>
+            <div class="author-location">Portland, OR</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Sprig & Spoon Vegetarian made plant-based cooking so exciting. I've made 10 recipes already and loved every one!"</p>
+          <div class="testimonial-author">
+            <div class="author-name">Carlos R.</div>
+            <div class="author-location">Brooklyn, NY</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Little Bites Tiny Tales is perfect for quick inspiration. The stories make the recipes feel more meaningful."</p>
+          <div class="testimonial-author">
+            <div class="author-name">Jessica T.</div>
+            <div class="author-location">Austin, TX</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Sweet Christmas is my go-to for holiday baking. The gingerbread cookies became a family tradition!"</p>
+          <div class="testimonial-author">
+            <div class="author-name">Michael K.</div>
+            <div class="author-location">Denver, CO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
