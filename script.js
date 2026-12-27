@@ -1,52 +1,172 @@
-// Ebook Showcase Interactivity
+// ==========================================================================
+// Template Shine — Cooking Ebooks Website
+// script.js — Interactivity across all pages (FIXED VERSION)
+// ==========================================================================
+
 document.addEventListener('DOMContentLoaded', function() {
-  // Ebook showcase card flip animation
-  const showcaseCards = document.querySelectorAll('.ebook-showcase .ebook-card');
+  // Initialize all page functionality
+  initSkiplink();
+  initNavHighlight();
+  initFAQAccordion();
+  initSmoothScroll();
+  initEbookPreviews();
+  initViewDetails();
+});
 
-  showcaseCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateY(-8px) scale(1.02)';
-      this.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-    });
+// ==========================================================================
+// Skip Link Animation
+// ==========================================================================
+function initSkiplink() {
+  const skipLink = document.querySelector('.skip-link');
+  if (!skipLink) return;
 
-    card.addEventListener('mouseleave', function() {
-      this.style.transform = '';
-    });
+  skipLink.addEventListener('focus', function() {
+    this.style.left = '1rem';
+    this.style.top = '1rem';
+    this.style.width = 'auto';
+    this.style.height = 'auto';
+    this.style.padding = '1rem 1.5rem';
+    this.style.background = 'var(--ivory-100)';
+    this.style.color = 'var(--chocolate-900)';
+    this.style.zIndex = '1000';
+    this.style.borderRadius = '4px';
   });
 
-  // Ebook preview buttons
-  const previewBtns = document.querySelectorAll('.ebook-actions .preview-btn');
+  skipLink.addEventListener('blur', function() {
+    this.style.left = '-999px';
+    this.style.top = 'auto';
+    this.style.width = '1px';
+    this.style.height = '1px';
+    this.style.padding = '0';
+    this.style.background = 'transparent';
+    this.style.color = 'transparent';
+    this.style.zIndex = '-1';
+  });
+}
+
+// ==========================================================================
+// Navigation Highlight (active page tracking)
+// ==========================================================================
+function initNavHighlight() {
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const currentPath = window.location.pathname;
+
+  navLinks.forEach(link => {
+    const linkHref = link.getAttribute('href');
+    if (currentPath.endsWith(linkHref) || (currentPath === '/' && linkHref === 'index.html')) {
+      link.classList.add('is-active');
+    }
+  });
+}
+
+// ==========================================================================
+// FAQ Accordion
+// ==========================================================================
+function initFAQAccordion() {
+  const faqQuestions = document.querySelectorAll('.faq-question');
+
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', function() {
+      const faqItem = this.parentElement;
+      const faqAnswer = this.nextElementSibling;
+      const faqArrow = this.querySelector('.faq-arrow');
+
+      // Toggle open/closed
+      if (faqAnswer.style.display === 'block') {
+        faqAnswer.style.display = 'none';
+        if (faqArrow) {
+          faqArrow.style.transform = 'rotate(0deg)';
+        }
+      } else {
+        // Close all other answers in this accordion
+        const allAnswers = question.parentElement.parentElement.querySelectorAll('.faq-answer');
+        const allArrows = question.parentElement.parentElement.querySelectorAll('.faq-arrow');
+
+        allAnswers.forEach(answer => {
+          answer.style.display = 'none';
+        });
+        allArrows.forEach(arrow => {
+          arrow.style.transform = 'rotate(0deg)';
+        });
+
+        // Open current
+        faqAnswer.style.display = 'block';
+        if (faqArrow) {
+          faqArrow.style.transform = 'rotate(180deg)';
+        }
+      }
+    });
+  });
+}
+
+// ==========================================================================
+// SMOOTH SCROLL for anchor links
+// ==========================================================================
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+
+      const targetElement = document.querySelector(targetId);
+      if (!targetElement) return;
+
+      // Calculate position accounting for fixed nav
+      const navHeight = 80; // Primary nav height
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    });
+  });
+}
+
+// ==========================================================================
+// EBOOK PREVIEW MODAL
+// ==========================================================================
+function initEbookPreviews() {
+  const previewBtns = document.querySelectorAll('.preview-btn');
 
   previewBtns.forEach(btn => {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       const card = this.closest('.ebook-item');
-      const ebook = card.dataset.ebook;
-      openEbookPreview(ebook);
+      const ebook = card ? card.dataset.ebook : null;
+      openEbookPreviewModal(ebook);
     });
   });
+}
 
-  // FAQ accordion
-  const faqQuestions = document.querySelectorAll('.faq-question');
+// ==========================================================================
+// VIEW DETAILS BUTTONS
+// ==========================================================================
+function initViewDetails() {
+  const viewDetailsBtns = document.querySelectorAll('.view-details-btn');
 
-  faqQuestions.forEach(question => {
-    question.addEventListener('click', function() {
-      const item = this.closest('.faq-item');
-      toggleFAQ(item);
+  viewDetailsBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const card = this.closest('.ebook-item');
+      const ebook = card ? card.dataset.ebook : null;
+      window.location.href = `${ebook}.html`;
     });
   });
+}
 
-  // Mobile menu toggle
-  const createMobileMenu();
+// ==========================================================================
+// Open ebook preview modal with content
+// ==========================================================================
+function openEbookPreviewModal(ebookId) {
+  // Remove any existing modal
+  const existingModal = document.querySelector('.ebook-preview-modal');
+  if (existingModal) {
+    existingModal.remove();
+  }
 
-  // Scroll reveal animations
-  initScrollReveal();
-
-  // Testimonials initialization
-  initTestimonials();
-});
-
-function openEbookPreview(ebookId) {
   // Create preview modal
   const modal = document.createElement('div');
   modal.className = 'ebook-preview-modal';
@@ -55,7 +175,7 @@ function openEbookPreview(ebookId) {
     <div class="modal-content">
       <button class="modal-close" id="modalClose">&times;</button>
       <div class="ebook-flip-book" id="ebookFlipBook">
-        <!-- Flip book content will be injected -->
+        <!-- Content injected below -->
       </div>
     </div>
   `;
@@ -79,10 +199,11 @@ function closeEbookPreview(modal) {
 }
 
 function showEbookContent(ebookId, container) {
-  const contentMap = {
+  // Content maps with sample recipes/information for each ebook
+  const contentMaps = {
     'two-forks': `
       <div class="flip-section">
-        <h2>Welcome to Two Forks and a Candle</h2>
+        <h2>Two Forks and a Candle</h2>
         <p>"Warm hearth recipes passed down through generations, perfected over candlelit dinners."</p>
         <div class="sample-recipe">
           <h3>Rosemary Roasted Potatoes</h3>
@@ -105,7 +226,7 @@ function showEbookContent(ebookId, container) {
         <p>"Fresh plant-based recipes that celebrate the garden's bounty."</p>
         <div class="sample-recipe">
           <h3>Spring Herb Pasta</h3>
-          <p>Ingredients: Fresh herbs, pasta, olive cherry tomatoes, parmesan.</p>
+          <p>Ingredients: Fresh herbs, pasta, olive, cherry tomatoes, parmesan.</p>
           <p>Method: Toss cooked pasta with fresh herbs, cherry tomatoes, and a light olive oil dressing.</p>
         </div>
       </div>
@@ -156,8 +277,8 @@ function showEbookContent(ebookId, container) {
     `
   };
 
-  if (contentMap[ebookId]) {
-    container.innerHTML = contentMap[ebookId];
+  if (contentMaps[ebookId]) {
+    container.innerHTML = contentMaps[ebookId];
 
     // Initialize flip book animations
     initFlipBook(container);
@@ -172,47 +293,13 @@ function toggleFAQ(item) {
 
   if (item.classList.contains('active')) {
     answer.style.display = 'block';
-    question.style.background = 'var(--accent)';
+    question.style.background = 'var(--accent-terracotta)';
     question.style.color = 'white';
   } else {
     answer.style.display = 'none';
     question.style.background = '';
     question.style.color = '';
   }
-}
-
-function createMobileMenu() {
-  const navbar = document.querySelector('.navbar');
-  const navLinks = document.querySelector('.nav-links');
-
-  if (!navLinks || navbar.querySelector('.mobile-menu-btn')) return;
-
-  const mobileBtn = document.createElement('button');
-  mobileBtn.className = 'mobile-menu-btn';
-  mobileBtn.innerHTML = '☰';
-  mobileBtn.style.display = 'none';
-  mobileBtn.style.fontSize = '1.5rem';
-  mobileBtn.style.cursor = 'pointer';
-  mobileBtn.style.zIndex = '101';
-
-  navbar.querySelector('.container').appendChild(mobileBtn);
-
-  mobileBtn.addEventListener('click', function() {
-    navLinks.classList.toggle('active');
-  });
-
-  // Show/hide mobile btn based on screen size
-  function toggleMobileBtn() {
-    if (window.innerWidth < 768) {
-      mobileBtn.style.display = 'block';
-    } else {
-      mobileBtn.style.display = 'none';
-      navLinks.classList.remove('active');
-    }
-  }
-
-  toggleMobileBtn();
-  window.addEventListener('resize', toggleMobileBtn);
 }
 
 function initFlipBook(container) {
@@ -248,14 +335,6 @@ function initFlipBook(container) {
     });
   }
 
-  // Auto-flip every 3 seconds on desktop, instant on mobile
-  if (window.innerWidth > 768) {
-    setInterval(() => {
-      const nextSection = (currentSection + 1) % sections.length;
-      flipToSection(nextSection);
-    }, 3000);
-  }
-
   // Click to flip
   sections.forEach((section, index) => {
     section.style.cursor = 'pointer';
@@ -269,52 +348,39 @@ function initFlipBook(container) {
   flipToSection(0);
 }
 
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal');
+// ==========================================================================
+// RESPONSIVE NAVIGATION TOGGLE
+// ==========================================================================
+function initResponsiveNav() {
+  const navbar = document.querySelector('.navbar');
+  const navLinks = document.querySelector('.nav-links');
 
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+  if (!navLinks || navbar.querySelector('.mobile-menu-btn')) return;
+
+  const mobileBtn = document.createElement('button');
+  mobileBtn.className = 'mobile-menu-btn';
+  mobileBtn.innerHTML = '☰';
+  mobileBtn.style.display = 'none';
+  mobileBtn.style.fontSize = '1.5rem';
+  mobileBtn.style.cursor = 'pointer';
+  mobileBtn.style.zIndex = '101';
+
+  navbar.querySelector('.container').appendChild(mobileBtn);
+
+  mobileBtn.addEventListener('click', function() {
+    navLinks.classList.toggle('active');
   });
 
-  revealElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    revealObserver.observe(el);
-  });
-}
+  // Show/hide mobile btn based on screen size
+  function toggleMobileBtn() {
+    if (window.innerWidth < 768) {
+      mobileBtn.style.display = 'block';
+    } else {
+      mobileBtn.style.display = 'none';
+      navLinks.classList.remove('active');
+    }
+  }
 
-function initTestimonials() {
-  const cards = document.querySelectorAll('.testimonial-card');
-
-  cards.forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    card.style.transitionDelay = `${index * 0.1}s`;
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        cards.forEach(card => {
-          card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        });
-        observer.disconnect();
-      }
-    });
-  }, {
-    threshold: 0.3
-  });
-
-  observer.observe(document.querySelector('.testimonials'));
+  toggleMobileBtn();
+  window.addEventListener('resize', toggleMobileBtn);
 }
